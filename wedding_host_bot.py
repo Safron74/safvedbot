@@ -89,14 +89,18 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # Обработка нажатий на кнопки
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
-    await query.answer()
-
-    if query.data == 'get_bonuses':
-        is_subscribed = await check_subscription(update, context)
-
-        if is_subscribed:
+           if is_subscribed:
             keyboard = [
-                keyboard = [
+                [InlineKeyboardButton("💬 Речи для родителей", callback_data='speeches')],
+                [InlineKeyboardButton("⬅️ Назад", callback_data='back_to_main')]
+            ]
+            reply_markup = InlineKeyboardMarkup(keyboard)
+
+            await query.edit_message_text(
+                "Выберите бонус, который хотите получить:",
+                reply_markup=reply_markup
+            )
+
     [InlineKeyboardButton("💬 Речи для родителей", callback_data='speeches')],
     [InlineKeyboardButton("⬅️ Назад", callback_data='back')]
 ]
@@ -147,6 +151,16 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif query.data.startswith('bonus_'):
         bonus_key = query.data.replace('bonus_', '')
         bonus = BONUSES.get(bonus_key)
+    elif query.data == 'speeches':
+        keyboard = [[InlineKeyboardButton("⬅️ Назад", callback_data='get_bonuses')]]
+        reply_markup = InlineKeyboardMarkup(keyboard)
+        
+        await query.edit_message_text(
+            "💬 Речи для родителей:\n\n"
+            "📥 Скачать файл: https://ваша-ссылка-на-файл.pdf\n\n"
+            "Или загрузите файл в код и используйте send_document",
+            reply_markup=reply_markup
+        )
 
         if bonus:
             keyboard = [[InlineKeyboardButton("К списку бонусов", callback_data='get_bonuses')]]
