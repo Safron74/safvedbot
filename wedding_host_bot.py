@@ -96,11 +96,11 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         if is_subscribed:
             keyboard = [
-                [InlineKeyboardButton("Чек-лист", callback_data='bonus_checklist')],
-                [InlineKeyboardButton("Сценарий выкупа", callback_data='bonus_script')],
-                [InlineKeyboardButton("Плейлист", callback_data='bonus_music')],
-                [InlineKeyboardButton("Советы", callback_data='bonus_tips')],
-                [InlineKeyboardButton("Назад", callback_data='back_to_main')]
+                keyboard = [
+    [InlineKeyboardButton("💬 Речи для родителей", callback_data='speeches')],
+    [InlineKeyboardButton("⬅️ Назад", callback_data='back')]
+]
+
             ]
             reply_markup = InlineKeyboardMarkup(keyboard)
 
